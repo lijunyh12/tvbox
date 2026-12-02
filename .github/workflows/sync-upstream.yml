@@ -2,27 +2,25 @@ name: Sync Upstream
 
 on:
   schedule:
-    - cron: '0 0 * * *' # 每天 UTC 0点（北京时间早上8点）自动执行
+    - cron: '0 10 * * *' # 每天 UTC 10点（北京时间下午 18点）自动执行
   workflow_dispatch:      # 允许手动触发
 
 permissions:
-  contents: write # 确保有推送权限
+  contents: write         # 确保有写入权限
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    if: github.event.repository.fork == true # 仅在Fork仓库中运行
+    if: github.event.repository.fork == true
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # 拉取完整历史，方便合并
-
       - name: Sync Upstream
         uses: wei/git-sync@v3
         with:
-          source_repo: "https://github.com/qist/tvbox.git" # 请替换为上游仓库地址
-          source_branch: "master" # 上游仓库的主分支名，如 master 或 main
-          destination_branch: "master" # 你的仓库分支名
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          # 上游仓库地址（原作者的仓库）
+          source_repo: "https://github.com/qist/tvbox.git"
+          source_branch: "master"
+          
+          # 你的仓库地址（格式：https://x-access-token:Token@github.com/你的用户名/仓库名.git）
+          destination_repo: "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/lijunhy12/tvbox.git"
+          destination_branch: "master"
